@@ -12,33 +12,33 @@ import { SEOHead } from '@/components/SEOHead';
 const eventSchema = z.object({
   title: z.string()
     .trim()
-    .min(1, 'Title is required')
-    .max(200, 'Title must be less than 200 characters'),
+    .min(1, 'Vui lòng nhập tiêu đề')
+    .max(200, 'Tiêu đề tối đa 200 ký tự'),
   creator: z.string()
     .trim()
-    .min(1, 'Creator is required')
-    .max(100, 'Creator must be less than 100 characters'),
+    .min(1, 'Vui lòng nhập tên người tổ chức')
+    .max(100, 'Tên người tổ chức tối đa 100 ký tự'),
   description: z.string()
     .trim()
-    .min(1, 'Description is required')
-    .max(2000, 'Description must be less than 2000 characters'),
+    .min(1, 'Vui lòng nhập mô tả')
+    .max(2000, 'Mô tả tối đa 2000 ký tự'),
   date: z.string()
     .trim()
-    .min(1, 'Date is required')
-    .max(50, 'Date must be less than 50 characters'),
+    .min(1, 'Vui lòng nhập ngày')
+    .max(50, 'Ngày tối đa 50 ký tự'),
   time: z.string()
     .trim()
-    .min(1, 'Time is required')
-    .max(50, 'Time must be less than 50 characters'),
+    .min(1, 'Vui lòng nhập thời gian')
+    .max(50, 'Thời gian tối đa 50 ký tự'),
   address: z.string()
     .trim()
-    .min(1, 'Address is required')
-    .max(300, 'Address must be less than 300 characters'),
+    .min(1, 'Vui lòng nhập địa chỉ')
+    .max(300, 'Địa chỉ tối đa 300 ký tự'),
   target_date: z.string()
     .refine((val) => {
       const date = new Date(val);
       return !isNaN(date.getTime());
-    }, 'Invalid date format'),
+    }, 'Định dạng ngày/giờ không hợp lệ'),
 });
 
 interface Event {
@@ -83,8 +83,8 @@ const Admin = () => {
 
     if (error || !roles) {
       toast({
-        title: 'Access Denied',
-        description: 'You do not have admin privileges',
+        title: 'Từ chối truy cập',
+        description: 'Bạn không có quyền quản trị',
         variant: 'destructive',
       });
       navigate('/');
@@ -103,7 +103,7 @@ const Admin = () => {
 
     if (error) {
       toast({
-        title: 'Error',
+        title: 'Lỗi',
         description: error.message,
         variant: 'destructive',
       });
@@ -129,8 +129,8 @@ const Admin = () => {
     const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp'];
     if (!validTypes.includes(file.type)) {
       toast({
-        title: 'Invalid file type',
-        description: 'Please upload a JPG, PNG, GIF, or WebP image',
+        title: 'Định dạng tệp không hợp lệ',
+        description: 'Vui lòng tải lên ảnh JPG, PNG, GIF hoặc WebP',
         variant: 'destructive',
       });
       return;
@@ -139,8 +139,8 @@ const Admin = () => {
     // Validate file size (max 5MB)
     if (file.size > 5 * 1024 * 1024) {
       toast({
-        title: 'File too large',
-        description: 'Image must be less than 5MB',
+        title: 'Tệp quá lớn',
+        description: 'Ảnh phải nhỏ hơn 5MB',
         variant: 'destructive',
       });
       return;
@@ -169,12 +169,12 @@ const Admin = () => {
       setSelectedEvent({ ...selectedEvent, background_image_url: publicUrl });
       
       toast({
-        title: 'Success',
-        description: 'Image uploaded successfully',
+        title: 'Thành công',
+        description: 'Tải ảnh lên thành công',
       });
     } catch (error: any) {
       toast({
-        title: 'Error',
+        title: 'Lỗi',
         description: error.message,
         variant: 'destructive',
       });
@@ -206,7 +206,7 @@ const Admin = () => {
     } catch (validationError) {
       if (validationError instanceof z.ZodError) {
         toast({
-          title: 'Validation Error',
+          title: 'Dữ liệu không hợp lệ',
           description: validationError.errors[0].message,
           variant: 'destructive',
         });
@@ -230,21 +230,21 @@ const Admin = () => {
 
     if (error) {
       toast({
-        title: 'Error',
+        title: 'Lỗi',
         description: error.message,
         variant: 'destructive',
       });
     } else {
       toast({
-        title: 'Success',
-        description: 'Event updated successfully',
+        title: 'Thành công',
+        description: 'Cập nhật sự kiện thành công',
       });
       fetchEvents();
     }
   };
 
   if (loading) {
-    return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
+    return <div className="min-h-screen flex items-center justify-center">Đang tải...</div>;
   }
 
   if (!isAdmin) {
@@ -254,8 +254,8 @@ const Admin = () => {
   return (
     <div className="min-h-screen bg-white p-8">
       <SEOHead 
-        title="Admin Dashboard"
-        description="Manage events and content for your event platform"
+        title="Bảng điều khiển quản trị"
+        description="Quản lý sự kiện và nội dung cho nền tảng của bạn"
       />
       <div className="max-w-4xl mx-auto">
         <div className="flex justify-between items-center mb-8">
@@ -263,7 +263,7 @@ const Admin = () => {
             Event CMS
           </h1>
           <Button onClick={handleSignOut} variant="outline">
-            Sign Out
+            Đăng xuất
           </Button>
         </div>
 
@@ -271,7 +271,7 @@ const Admin = () => {
           <form onSubmit={handleSave} className="space-y-6">
             <div>
               <label className="text-[#1A1A1A] text-sm font-normal uppercase mb-2 block">
-                Event Title
+                Tiêu đề sự kiện
               </label>
               <Input
                 value={selectedEvent.title}
@@ -284,7 +284,7 @@ const Admin = () => {
 
             <div>
               <label className="text-[#1A1A1A] text-sm font-normal uppercase mb-2 block">
-                Creator
+                Người tổ chức
               </label>
               <Input
                 value={selectedEvent.creator}
@@ -297,7 +297,7 @@ const Admin = () => {
 
             <div>
               <label className="text-[#1A1A1A] text-sm font-normal uppercase mb-2 block">
-                Description
+                Mô tả
               </label>
               <Textarea
                 value={selectedEvent.description}
@@ -311,7 +311,7 @@ const Admin = () => {
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <label className="text-[#1A1A1A] text-sm font-normal uppercase mb-2 block">
-                  Date
+                Ngày
                 </label>
                 <Input
                   value={selectedEvent.date}
@@ -324,7 +324,7 @@ const Admin = () => {
 
               <div>
                 <label className="text-[#1A1A1A] text-sm font-normal uppercase mb-2 block">
-                  Time
+                Thời gian
                 </label>
                 <Input
                   value={selectedEvent.time}
@@ -338,7 +338,7 @@ const Admin = () => {
 
             <div>
               <label className="text-[#1A1A1A] text-sm font-normal uppercase mb-2 block">
-                Address
+                Địa chỉ
               </label>
               <Input
                 value={selectedEvent.address}
@@ -351,12 +351,13 @@ const Admin = () => {
 
             <div>
               <label className="text-[#1A1A1A] text-sm font-normal uppercase mb-2 block">
-                Background Image
+                Ảnh nền
               </label>
               {selectedEvent.background_image_url && (
                 <img 
                   src={selectedEvent.background_image_url} 
                   alt="Current background" 
+                   
                   className="w-full h-32 object-cover mb-2 rounded"
                 />
               )}
@@ -367,12 +368,12 @@ const Admin = () => {
                 disabled={uploading}
                 className="border-[#1A1A1A]"
               />
-              {uploading && <p className="text-sm text-[#1A1A1A] mt-1">Uploading...</p>}
+              {uploading && <p className="text-sm text-[#1A1A1A] mt-1">Đang tải lên...</p>}
             </div>
 
             <div>
               <label className="text-[#1A1A1A] text-sm font-normal uppercase mb-2 block">
-                Target Date (YYYY-MM-DD HH:MM:SS)
+                Thời điểm bắt đầu (YYYY-MM-DD HH:MM:SS)
               </label>
               <Input
                 type="datetime-local"
@@ -385,7 +386,7 @@ const Admin = () => {
             </div>
 
             <Button type="submit" className="w-full bg-[#1A1A1A] text-white hover:bg-opacity-90">
-              Save Changes
+              Lưu thay đổi
             </Button>
           </form>
         )}

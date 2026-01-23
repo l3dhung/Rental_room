@@ -32,8 +32,8 @@ export const AuthSheet: React.FC<AuthSheetProps> = ({ isOpen, onClose }) => {
         if (error) throw error;
         
         toast({
-          title: 'Account created!',
-          description: 'You can now sign in with your credentials.'
+          title: 'Tạo tài khoản thành công! ',
+          description: 'Bạn có thể đăng nhập bằng thông tin vừa tạo.'
         });
         setIsSignUp(false);
       } else {
@@ -45,14 +45,14 @@ export const AuthSheet: React.FC<AuthSheetProps> = ({ isOpen, onClose }) => {
         if (error) throw error;
         
         toast({
-          title: 'Welcome back!',
-          description: 'You have successfully signed in.'
+          title: 'Chào mừng quay lại!',
+          description: 'Bạn đã đăng nhập thành công.'
         });
         onClose();
       }
     } catch (error: any) {
       toast({
-        title: 'Error',
+        title: 'Lỗi',
         description: error.message,
         variant: 'destructive'
       });
@@ -84,12 +84,12 @@ export const AuthSheet: React.FC<AuthSheetProps> = ({ isOpen, onClose }) => {
         {/* Content */}
         <div className="flex flex-col h-full px-10 pt-24 pb-10">
           <h2 className="text-white text-4xl font-medium mb-2">
-            {isSignUp ? 'Create Account' : 'Sign In'}
+            {isSignUp ? 'Tạo tài khoản' : 'Đăng nhập'}
           </h2>
           <p className="text-gray-400 text-sm mb-8">
             {isSignUp 
-              ? 'Join us to create and manage your events' 
-              : 'Welcome back! Please sign in to continue'}
+              ? 'Tham gia để tạo và quản lý sự kiện của bạn' 
+              : 'Chào mừng quay lại! Vui lòng đăng nhập để tiếp tục'}
           </p>
 
           <form onSubmit={handleAuth} className="flex flex-col gap-6">
@@ -110,7 +110,7 @@ export const AuthSheet: React.FC<AuthSheetProps> = ({ isOpen, onClose }) => {
 
             <div>
               <label htmlFor="password" className="block text-white text-sm font-medium mb-2 uppercase tracking-wide">
-                Password
+                Mật khẩu
               </label>
               <input
                 id="password"
@@ -129,7 +129,7 @@ export const AuthSheet: React.FC<AuthSheetProps> = ({ isOpen, onClose }) => {
               disabled={loading}
               className="w-full bg-[#FA76FF] text-black font-medium py-3 px-6 uppercase text-sm border border-black hover:bg-[#ff8fff] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {loading ? 'Please wait...' : isSignUp ? 'Create Account' : 'Sign In'}
+              {loading ? 'Vui lòng đợi...' : isSignUp ? 'Tạo tài khoản' : 'Đăng nhập'}
             </button>
           </form>
 
@@ -139,8 +139,8 @@ export const AuthSheet: React.FC<AuthSheetProps> = ({ isOpen, onClose }) => {
               className="text-gray-400 hover:text-white transition-colors text-sm"
             >
               {isSignUp 
-                ? 'Already have an account? Sign in' 
-                : "Don't have an account? Create one"}
+                ? 'Đã có tài khoản? Đăng nhập' 
+                : 'Chưa có tài khoản? Tạo ngay'}
             </button>
           </div>
         </div>

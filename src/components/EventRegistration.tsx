@@ -72,8 +72,8 @@ export const EventRegistration: React.FC<EventRegistrationProps> = ({
   const handleRegister = async () => {
     if (isPastEvent) {
       toast({
-        title: 'Event has ended',
-        description: 'You cannot register for past events',
+        title: 'Sự kiện đã kết thúc',
+        description: 'Bạn không thể đăng ký sự kiện đã diễn ra',
         variant: 'destructive'
       });
       return;
@@ -84,8 +84,8 @@ export const EventRegistration: React.FC<EventRegistrationProps> = ({
         onAuthRequired();
       } else {
         toast({
-          title: 'Sign in required',
-          description: 'Please sign in to register for events',
+          title: 'Cần đăng nhập',
+          description: 'Vui lòng đăng nhập để đăng ký tham gia sự kiện',
           variant: 'destructive'
         });
       }
@@ -107,8 +107,8 @@ export const EventRegistration: React.FC<EventRegistrationProps> = ({
 
         setIsRegistered(false);
         toast({
-          title: 'Unregistered',
-          description: 'You have been unregistered from this event'
+          title: 'Đã hủy đăng ký',
+          description: 'Bạn đã hủy đăng ký tham gia sự kiện này'
         });
       } else {
         // Register
@@ -124,13 +124,13 @@ export const EventRegistration: React.FC<EventRegistrationProps> = ({
         setIsRegistered(true);
         onRegister();
         toast({
-          title: 'Registered!',
-          description: 'You have successfully registered for this event'
+          title: 'Đăng ký thành công!',
+          description: 'Bạn đã đăng ký tham gia sự kiện này'
         });
       }
     } catch (error: any) {
       toast({
-        title: 'Error',
+        title: 'Lỗi',
         description: error.message,
         variant: 'destructive'
       });
@@ -149,10 +149,10 @@ export const EventRegistration: React.FC<EventRegistrationProps> = ({
             ? 'bg-gray-400 border-gray-400 cursor-not-allowed' 
             : 'bg-[#1A1A1A] border-[#1A1A1A] group-hover:w-full group-hover:bg-[#FA76FF] group-hover:border-[#FA76FF]'
         }`}
-        aria-label={isPastEvent ? "Event has ended" : isRegistered ? "Unregister from event" : "Register for event"}
+        aria-label={isPastEvent ? 'Sự kiện đã kết thúc' : isRegistered ? 'Hủy đăng ký sự kiện' : 'Đăng ký sự kiện'}
       >
         <span className={`text-white text-[13px] font-normal uppercase relative transition-colors duration-300 ${!isPastEvent && 'group-hover:text-black'}`}>
-          {loading ? "LOADING..." : isPastEvent ? "EVENT ENDED" : isRegistered ? "UNREGISTER" : "REGISTER"}
+          {loading ? 'ĐANG TẢI...' : isPastEvent ? 'SỰ KIỆN ĐÃ KẾT THÚC' : isRegistered ? 'HỦY ĐĂNG KÝ' : 'ĐĂNG KÝ'}
         </span>
         <svg 
           width="12" 

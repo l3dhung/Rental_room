@@ -14,11 +14,11 @@ import { SEOHead } from '@/components/SEOHead';
 import { z } from 'zod';
 
 const eventSchema = z.object({
-  eventName: z.string().trim().min(1, 'Event name is required').max(200, 'Event name must be less than 200 characters'),
-  startTime: z.string().regex(/^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$/, 'Start time must be in HH:MM format (e.g., 15:00)'),
-  endTime: z.string().regex(/^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$/, 'End time must be in HH:MM format (e.g., 16:00)'),
-  location: z.string().trim().min(1, 'Location is required').max(300, 'Location must be less than 300 characters'),
-  description: z.string().trim().min(1, 'Description is required').max(2000, 'Description must be less than 2000 characters'),
+  eventName: z.string().trim().min(1, 'Vui lòng nhập tên sự kiện').max(200, 'Tên sự kiện tối đa 200 ký tự'),
+  startTime: z.string().regex(/^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$/, 'Giờ bắt đầu phải theo định dạng HH:MM (vd: 15:00)'),
+  endTime: z.string().regex(/^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$/, 'Giờ kết thúc phải theo định dạng HH:MM (vd: 16:00)'),
+  location: z.string().trim().min(1, 'Vui lòng nhập địa điểm').max(300, 'Địa điểm tối đa 300 ký tự'),
+  description: z.string().trim().min(1, 'Vui lòng nhập mô tả').max(2000, 'Mô tả tối đa 2000 ký tự'),
 });
 
 const CreateEvent = () => {
@@ -74,13 +74,13 @@ const CreateEvent = () => {
       // Validate file type
       const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp'];
       if (!validTypes.includes(file.type)) {
-        toast.error('Please upload a JPG, PNG, GIF, or WebP image');
+        toast.error('Vui lòng tải lên ảnh JPG, PNG, GIF hoặc WebP');
         return;
       }
 
       // Validate file size (max 5MB)
       if (file.size > 5 * 1024 * 1024) {
-        toast.error('Image must be less than 5MB');
+        toast.error('Ảnh phải nhỏ hơn 5MB');
         return;
       }
 
@@ -102,15 +102,15 @@ const CreateEvent = () => {
 
     // Validate date fields first
     if (!startDate) {
-      toast.error('Please select a start date');
+      toast.error('Vui lòng chọn ngày bắt đầu');
       return;
     }
     if (!endDate) {
-      toast.error('Please select an end date');
+      toast.error('Vui lòng chọn ngày kết thúc');
       return;
     }
     if (!imageFile) {
-      toast.error('Please add an event image');
+      toast.error('Vui lòng thêm ảnh cho sự kiện');
       return;
     }
 
@@ -139,7 +139,7 @@ const CreateEvent = () => {
     endDateTime.setHours(parseInt(endHours), parseInt(endMinutes), 0, 0);
 
     if (endDateTime <= startDateTime) {
-      toast.error('End date/time must be after start date/time');
+      toast.error('Ngày/giờ kết thúc phải sau ngày/giờ bắt đầu');
       return;
     }
 
@@ -178,7 +178,7 @@ const CreateEvent = () => {
         .eq('user_id', user.id)
         .single();
 
-      const creatorName = profile?.display_name || user.email?.split('@')[0] || 'Anonymous';
+      const creatorName = profile?.display_name || user.email?.split('@')[0] || 'Ẩn danh';
 
       // Insert event into database
       const { error: insertError } = await supabase
@@ -196,11 +196,11 @@ const CreateEvent = () => {
 
       if (insertError) throw insertError;
 
-      toast.success('Event created successfully!');
+      toast.success('Tạo sự kiện thành công!');
       navigate('/my-events');
     } catch (error) {
       if (import.meta.env.DEV) console.error('Error creating event:', error);
-      toast.error('Failed to create event. Please try again.');
+      toast.error('Không thể tạo sự kiện. Vui lòng thử lại.');
     } finally {
       setIsSubmitting(false);
     }
@@ -209,8 +209,8 @@ const CreateEvent = () => {
   return (
     <>
       <SEOHead 
-        title="Create Event"
-        description="Create and publish a new event for your community to discover and join"
+        title="Tạo sự kiện"
+        description="Tạo và đăng một sự kiện mới để mọi người có thể khám phá và tham gia"
       />
       <AuthSheet isOpen={showAuthModal} onClose={() => setShowAuthModal(false)} />
       
@@ -227,7 +227,7 @@ const CreateEvent = () => {
                 <img src={imagePreview} alt="Event preview" className="w-full h-full object-cover" />
               ) : (
                 <span className="text-black text-[11px] font-medium uppercase tracking-wider">
-                  ADD IMAGE
+                  THÊM ẢNH
                 </span>
               )}
               <input
@@ -244,7 +244,7 @@ const CreateEvent = () => {
                 onClick={() => fileInputRef.current?.click()}
                 className="px-4 py-3 text-[13px] font-medium uppercase tracking-wider border border-black bg-white hover:bg-black hover:text-white transition-colors"
               >
-                Change image
+                Đổi ảnh
               </button>
             )}
               </div>
@@ -253,7 +253,7 @@ const CreateEvent = () => {
               <div className="space-y-4 md:space-y-6">
                 <input
                   type="text"
-                  placeholder="Event name"
+                  placeholder="Tên sự kiện"
                   className="w-full text-black text-[32px] md:text-[48px] lg:text-[56px] font-medium leading-none mb-4 md:mb-8 focus:outline-none bg-transparent border-none p-0 placeholder:text-[#C4C4C4]"
                   value={eventName}
                   onChange={(e) => setEventName(e.target.value)}
@@ -265,7 +265,7 @@ const CreateEvent = () => {
                   <div className="grid grid-cols-[80px_1fr_80px] md:grid-cols-[100px_1fr_100px] gap-0 border border-black mb-4 md:mb-6">
                     <div className="flex items-center justify-start gap-1.5 md:gap-2 border-r border-black px-2 md:px-3 py-2 md:py-3">
                       <div className="w-1.5 md:w-2 h-1.5 md:h-2 bg-black rounded-full"></div>
-                      <span className="text-[14px] md:text-[17px] font-medium">Start</span>
+                      <span className="text-[14px] md:text-[17px] font-medium">Bắt đầu</span>
                     </div>
                     <Popover>
                       <PopoverTrigger asChild>
@@ -301,7 +301,7 @@ const CreateEvent = () => {
                   <div className="grid grid-cols-[80px_1fr_80px] md:grid-cols-[100px_1fr_100px] gap-0 border border-black">
                 <div className="flex items-center justify-start gap-1.5 md:gap-2 border-r border-black px-2 md:px-3 py-2 md:py-3">
                   <div className="w-1.5 md:w-2 h-1.5 md:h-2 bg-black rounded-full"></div>
-                  <span className="text-[14px] md:text-[17px] font-medium">End</span>
+                  <span className="text-[14px] md:text-[17px] font-medium">Kết thúc</span>
                 </div>
                 <Popover>
                   <PopoverTrigger asChild>
@@ -338,7 +338,7 @@ const CreateEvent = () => {
             <input
               ref={locationInputRef}
               type="text"
-              placeholder="Add event location"
+              placeholder="Thêm địa điểm"
               className="w-full px-3 md:px-4 py-2 md:py-3 text-[14px] md:text-[17px] text-black border border-black focus:outline-none placeholder:text-[#C4C4C4]"
               value={location}
               onChange={(e) => setLocation(e.target.value)}
@@ -346,7 +346,7 @@ const CreateEvent = () => {
 
             {/* Description */}
             <textarea
-              placeholder="Add description"
+              placeholder="Thêm mô tả"
               rows={6}
               className="w-full px-3 md:px-4 py-2 md:py-3 text-[14px] md:text-[17px] text-black border border-black focus:outline-none resize-none placeholder:text-[#C4C4C4]"
               value={description}
@@ -359,10 +359,10 @@ const CreateEvent = () => {
                     onClick={handleSubmit}
                     disabled={isSubmitting}
                     className="flex h-[50px] justify-center items-center gap-2.5 border relative px-2.5 py-3.5 border-solid transition-all duration-300 ease-in-out w-[calc(100%-50px)] z-10 bg-[#1A1A1A] border-[#1A1A1A] group-hover:w-full group-hover:bg-[#FA76FF] group-hover:border-[#FA76FF] disabled:opacity-50 disabled:cursor-not-allowed"
-                    aria-label="Create event"
+                    aria-label="Tạo sự kiện"
                   >
                     <span className="text-white text-[13px] font-normal uppercase relative transition-colors duration-300 group-hover:text-black">
-                      {isSubmitting ? 'CREATING...' : 'CREATE EVENT'}
+                      {isSubmitting ? 'ĐANG TẠO...' : 'TẠO SỰ KIỆN'}
                     </span>
                     <svg 
                       width="12" 
