@@ -85,27 +85,27 @@ export const EventDetailPage: React.FC = () => {
 
   if (loading) {
     return <div className="flex h-screen items-center justify-center bg-white">
-        <div className="text-[#1A1A1A] text-2xl">Loading...</div>
+        <div className="text-[#1A1A1A] text-2xl">Đang tải...</div>
       </div>;
   }
   if (notFound || !event) {
     return (
       <div className="flex flex-col h-screen items-center justify-center bg-white px-4">
         <SEOHead 
-          title="Event Not Found"
-          description="The event you're looking for doesn't exist or has been removed."
+          title="Không tìm thấy sự kiện"
+          description="Sự kiện bạn đang tìm không tồn tại hoặc đã bị gỡ."
         />
         <Navbar />
         <div className="text-center mt-20">
-          <h1 className="text-4xl font-medium mb-4 text-[#1A1A1A]">Event Not Found</h1>
+          <h1 className="text-4xl font-medium mb-4 text-[#1A1A1A]">Không tìm thấy sự kiện</h1>
           <p className="text-lg text-[#1A1A1A] opacity-70 mb-8">
-            The event you're looking for doesn't exist or has been removed.
+            Sự kiện bạn đang tìm không tồn tại hoặc đã bị gỡ.
           </p>
           <button
             onClick={() => navigate('/discover')}
             className="px-6 py-3 bg-[#1A1A1A] text-white border border-[#1A1A1A] hover:bg-white hover:text-[#1A1A1A] transition-colors uppercase text-sm font-medium"
           >
-            Browse Events
+            Xem sự kiện
           </button>
         </div>
       </div>

@@ -46,8 +46,8 @@ const Auth = () => {
         if (error) throw error;
 
         toast({
-          title: 'Success',
-          description: 'Logged in successfully',
+          title: 'Thành công',
+          description: 'Đăng nhập thành công',
         });
       } else {
         const { error } = await supabase.auth.signUp({
@@ -61,13 +61,13 @@ const Auth = () => {
         if (error) throw error;
 
         toast({
-          title: 'Success',
-          description: 'Account created successfully',
+          title: 'Thành công',
+          description: 'Tạo tài khoản thành công',
         });
       }
     } catch (error: any) {
       toast({
-        title: 'Error',
+        title: 'Lỗi',
         description: error.message,
         variant: 'destructive',
       });
@@ -79,16 +79,16 @@ const Auth = () => {
   return (
     <div className="min-h-screen flex items-center justify-center bg-white px-4">
       <SEOHead 
-        title={isLogin ? 'Sign In' : 'Sign Up'}
-        description={isLogin ? 'Sign in to manage your events and registrations' : 'Create an account to manage events and register for upcoming events'}
+        title={isLogin ? 'Đăng nhập' : 'Đăng ký'}
+        description={isLogin ? 'Đăng nhập để quản lý sự kiện và đăng ký tham gia' : 'Tạo tài khoản để quản lý sự kiện và đăng ký tham gia các sự kiện sắp tới'}
       />
       <div className="w-full max-w-md space-y-8">
         <div>
           <h2 className="text-4xl font-normal text-[#1A1A1A] tracking-[-0.02em]">
-            {isLogin ? 'Sign In' : 'Sign Up'}
+            {isLogin ? 'Đăng nhập' : 'Đăng ký'}
           </h2>
           <p className="mt-2 text-sm text-[#1A1A1A] opacity-50">
-            {isLogin ? 'Sign in to manage events' : 'Create an account to manage events'}
+            {isLogin ? 'Đăng nhập để quản lý sự kiện' : 'Tạo tài khoản để quản lý sự kiện'}
           </p>
         </div>
         <form onSubmit={handleSubmit} className="space-y-6">
@@ -105,7 +105,7 @@ const Auth = () => {
           <div>
             <Input
               type="password"
-              placeholder="Password"
+              placeholder="Mật khẩu"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
@@ -117,14 +117,14 @@ const Auth = () => {
             disabled={loading}
             className="w-full bg-[#1A1A1A] text-white hover:bg-opacity-90"
           >
-            {loading ? 'Loading...' : isLogin ? 'Sign In' : 'Sign Up'}
+            {loading ? 'Đang tải...' : isLogin ? 'Đăng nhập' : 'Đăng ký'}
           </Button>
         </form>
         <button
           onClick={() => setIsLogin(!isLogin)}
           className="text-sm text-[#1A1A1A] hover:opacity-70 transition-opacity"
         >
-          {isLogin ? "Don't have an account? Sign up" : 'Already have an account? Sign in'}
+          {isLogin ? 'Chưa có tài khoản? Đăng ký' : 'Đã có tài khoản? Đăng nhập'}
         </button>
       </div>
     </div>
